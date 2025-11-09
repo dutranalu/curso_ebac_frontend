@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Validação de Formulário</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+        }
+        input[type="number"] {
+            width: 100px;
+            margin-bottom: 10px;
+        }
+        .message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .valid {
+            color: green;
+        }
+        .invalid {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Formulário de Validação</h2>
+
+<form id="meuFormulario">
+    <label for="campoA">Campo A:</label>
+    <input type="number" id="campoA" name="campoA" required><br>
+
+    <label for="campoB">Campo B:</label>
+    <input type="number" id="campoB" name="campoB" required><br>
+
+    <button type="submit">Enviar</button>
+</form>
+
+<div id="mensagem" class="message"></div>
+
+<script>
+    const formulario = document.getElementById('meuFormulario');
+    const mensagem = document.getElementById('mensagem');
+
+    formulario.addEventListener('submit', function(event) {
+        event.preventDefault(); // Impede o envio padrão do formulário
+
+        const campoA = parseFloat(document.getElementById('campoA').value);
+        const campoB = parseFloat(document.getElementById('campoB').value);
+
+        if (campoB > campoA) {
+            mensagem.textContent = "Formulário válido! B é maior que A ✅";
+            mensagem.className = "message valid";
+        } else {
+            mensagem.textContent = "Formulário inválido! B precisa ser maior que A ❌";
+            mensagem.className = "message invalid";
+        }
+    });
+</script>
+
+</body>
+</html>
